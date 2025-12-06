@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cancer Awareness & Support</title>
+
+  <!-- Google Font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent: #bf2740;
+      --accent-2: #e56b7f;
+      --soft-pink: #fff3f5;
+      --card-bg: #ffffff;
+      --muted: #606060;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-1: 0 6px 20px rgba(13,12,19,0.08);
+      --shadow-2: 0 12px 30px rgba(13,12,19,0.12);
+      --max-w: 1100px;
+      --gutter: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    html,body { height: 100%; margin: 0; font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color: #222; background: linear-gradient(180deg,#fbf6f8 0%, #fff 60%); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+
+    /* Header banner */
+    .hero {
+      position: relative;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+      overflow: visible;
+      background-image:
+        linear-gradient( rgba(190,41,64,0.55), rgba(15,15,20,0.22) ),
+        url('https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=compress&cs=tinysrgb&dpr=2&h=1080&w=1920');
+      background-size: cover;
+      background-position: center;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      animation: heroFade 900ms ease both;
+    }
+
+    @keyframes heroFade {
+      from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero .inner {
+      width: 100%;
+      max-width: var(--max-w);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(1.6rem, 2.6vw, 3rem);
+      line-height: 1.05;
+      font-weight: 800;
+      text-shadow: 0 6px 18px rgba(0,0,0,0.28);
+      max-width: 760px;
+      backdrop-filter: blur(0.5px);
+    }
+
+    .hero p.lead {
+      margin: 8px 0 0 0;
+      color: rgba(255,255,255,0.92);
+      font-weight: 500;
+      max-width: 720px;
+      font-size: 1rem;
+    }
+
+    /* Layout container for main content */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: -60px auto 60px; /* negative top to overlap hero */
+      padding: 0 var(--gutter);
+    }
+
+    /* Grid for cards */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Contact card overlaps hero */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-2);
+      padding: 26px;
+      border: 1px solid rgba(0,0,0,0.04);
+      animation: cardIn 700ms ease both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); }
+    }
+
+    .contact-card {
+      transform: translateY(-40px);
+      margin-bottom: 12px;
+    }
+
+    .card h3 { margin: 0 0 8px 0; font-size: 1.4rem; color: #222; font-weight: 700; }
+    .card p.sub { margin: 0 0 18px 0; color: var(--muted); font-size: 0.95rem; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    input[type="text"], input[type="email"], textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #e6dfe2;
+      font-size: 0.97rem;
+      outline: none;
+      transition: box-shadow .18s ease, border-color .18s ease;
+      background: linear-gradient(180deg,#fff,#fff);
+    }
+    input:focus, textarea:focus {
+      box-shadow: 0 6px 18px rgba(177, 27, 45, 0.08);
+      border-color: var(--accent-2);
+    }
+    textarea { grid-column: 1 / -1; min-height: 120px; resize: vertical; padding-top: 14px; }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(180deg,var(--accent), var(--accent-2));
+      color: white;
+      padding: 12px 18px;
+      border-radius: 11px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(189,32,50,0.12);
+      transition: transform .12s ease, box-shadow .12s ease, opacity .12s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    /* Quote card */
+    .quote-card {
+      background: linear-gradient(180deg,#fff,#fff6f7);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-1);
+      border-left: 6px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .quote-card .quote-text { font-size: 1.05rem; color: #333; line-height: 1.6; }
+    .quote-card .quote-author { color: var(--muted); font-size: 0.95rem; }
+    .quote-actions { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .small-note { font-size: 0.85rem; color: var(--muted); }
+
+    /* Info column (left) */
+    .info {
+      background: linear-gradient(180deg, rgba(255,243,246,0.9), rgba(255,250,251,0.95));
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-1);
+    }
+    .info h4 { margin: 0 0 8px 0; font-weight: 700; color: var(--accent); }
+    .stats {
+      display:flex; gap:12px; margin-top:14px; flex-wrap:wrap;
+    }
+    .stat {
+      background: white; border-radius: 12px; padding: 12px 14px; box-shadow: var(--shadow-1); min-width:110px;
+      text-align:center;
+    }
+    .stat .num { font-size:1.2rem; font-weight:700; color: #222; }
+    .stat .lbl { font-size:0.9rem; color:var(--muted); }
+
+    /* About / footer area */
+    .about {
+      margin-top: 28px;
+      padding: 22px;
+      border-radius: 14px;
+      background: linear-gradient(180deg,#fff,#fff8fb);
+      box-shadow: var(--shadow-1);
+      color: var(--muted);
+    }
+
+    /* small screens */
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+      .contact-card { transform: translateY(0); margin-top: -28px; }
+      .hero { min-height: 58vh; }
+      .container { margin-top: 18px; }
+    }
+
+    @media (max-width: 420px) {
+      .hero { padding: 28px 14px; }
+      .hero h1 { font-size: 1.6rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      textarea { min-height: 110px; }
+    }
+
+    /* subtle click hint for quote */
+    .quote-click-hint { font-size: 0.82rem; color: #8a8a8a; text-align: right; }
+  </style>
+</head>
+
+<body>
+  <!-- HERO -->
+  <header class="hero" role="banner" aria-label="Cancer Awareness banner">
+    <div class="inner">
+      <h1>Cancer Awareness &amp; Support</h1>
+      <p class="lead">Supporting the fighters, celebrating survivors and remembering the taken. Join our community — raise awareness, support research and stand with those affected.</p>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container" role="main">
+    <div class="grid">
+      <!-- LEFT: Info + about -->
+      <div>
+        <section class="info card">
+          <h4>About the cause</h4>
+          <p class="sub">We provide resources, emotional support and referral information for patients and families. If you need help, please contact us — we will connect you to available local services and volunteers.</p>
+
+          <div class="stats" aria-hidden="true">
+            <div class="stat">
+              <div class="num" id="counter-survivors">1,248</div>
+              <div class="lbl">Survivors Helped</div>
+            </div>
+            <div class="stat">
+              <div class="num" id="counter-donors">342</div>
+              <div class="lbl">Active Volunteers</div>
+            </div>
+            <div class="stat">
+              <div class="num" id="counter-events">27</div>
+              <div class="lbl">Events Hosted</div>
+            </div>
+          </div>
+
+          <div class="about">
+            <h4 style="margin-top:0;">How you can help</h4>
+            <ul style="margin:8px 0 0 18px; color:var(--muted);">
+              <li>Share accurate information and resources</li>
+              <li>Volunteer at local awareness events</li>
+              <li>Support research and patient services</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT: Contact & Quote -->
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <section class="card contact-card" aria-labelledby="contact-heading">
+          <h3 id="contact-heading">Contact Us</h3>
+          <p class="sub">Send us a message and our volunteers will get back to you. </p>
+
+          <form id="contactForm" onsubmit="handleSubmit(event)" novalidate>
+            <div class="form-grid">
+              <input type="text" id="name" name="name" placeholder="Name" required aria-required="true" />
+              <input type="email" id="email" name="email" placeholder="Email" required aria-required="true" />
+              <textarea id="message" name="message" placeholder="Message" required aria-required="true"></textarea>
+            </div>
+
+            <div style="display:flex; gap:12px; justify-content:flex-end; margin-top:6px;">
+              <button type="submit" class="btn" aria-label="Submit contact form">Send Message</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="quote-card" aria-live="polite">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+            <div style="flex:1;">
+              <h3 style="margin:0 0 6px 0;">Motivational Quote</h3>
+              <div id="quoteText" class="quote-text">Loading quote…</div>
+              <div id="quoteAuthor" class="quote-author" style="margin-top:8px;">&mdash;</div>
+            </div>
+
+            <div style="min-width:110px; display:flex; flex-direction:column; align-items:flex-end;">
+              <div class="quote-click-hint">Click the button for a new quote</div>
+              <button id="newQuoteBtn" class="btn" style="margin-top:8px;" aria-label="Load a new quote">New Quote</button>
+            </div>
+          </div>
+
+          <div class="quote-actions">
+            <div class="small-note">Tip: you can also click the quote text to refresh it.</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Utility: fetch quote from stable public APIs with fallback
+    async function fetchQuote() {
+      const outputs = {
+        text: 'Unable to load quote at the moment.',
+        author: ''
+      };
+
+      // Try primary API (quotable)
+      try {
+        const r = await fetch('https://api.quotable.io/random');
+        if (r.ok) {
+          const j = await r.json();
+          outputs.text = j.content || outputs.text;
+          outputs.author = j.author ? `— ${j.author}` : '';
+          return outputs;
+        }
+      } catch (e) { /* ignore and try fallback */ }
+
+      // fallback API
+      try {
+        const r2 = await fetch('https://dummyjson.com/quotes/random');
+        if (r2.ok) {
+          const j2 = await r2.json();
+          // dummyjson returns { quote, author }
+          outputs.text = j2.quote || outputs.text;
+          outputs.author = j2.author ? `— ${j2.author}` : '';
+          return outputs;
+        }
+      } catch (e) { /* ignore */ }
+
+      return outputs;
+    }
+
+    // Render quote to DOM
+    async function loadQuote(animate=true) {
+      const quoteTextEl = document.getElementById('quoteText');
+      const quoteAuthorEl = document.getElementById('quoteAuthor');
+
+      // small loading effect
+      const old = quoteTextEl.innerText;
+      if (animate) {
+        quoteTextEl.style.opacity = '0.5';
+        quoteTextEl.style.transform = 'translateY(6px)';
+      }
+
+      const out = await fetchQuote();
+
+      // apply results
+      quoteTextEl.innerText = out.text;
+      quoteAuthorEl.innerText = out.author;
+
+      if (animate) {
+        setTimeout(() => {
+          quoteTextEl.style.opacity = '';
+          quoteTextEl.style.transform = '';
+        }, 220);
+      }
+    }
+
+    // Hook button and click-on-quote
+    document.addEventListener('DOMContentLoaded', function () {
+      const btn = document.getElementById('newQuoteBtn');
+      const quoteTextEl = document.getElementById('quoteText');
+
+      btn.addEventListener('click', function () {
+        loadQuote(true);
+      });
+
+      quoteTextEl.addEventListener('click', function () {
+        loadQuote(true);
+      });
+
+      // initial load
+      loadQuote(true);
+    });
+
+    // Simple form submit handler (client-only)
+    function handleSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      // Simple validations
+      if (!name || !email || !message) {
+        alert('Please fill in all fields before submitting.');
+        return;
+      }
+
+      // Since no backend is required, show a friendly confirmation and clear
+      alert('Thank you — your message has been recorded (demo). We will contact you soon.');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
